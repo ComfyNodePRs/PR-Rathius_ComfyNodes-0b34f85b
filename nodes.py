@@ -56,11 +56,55 @@ class LoadTextFile_Rathius:
             # Return the error message as a string so it can be debugged
             return (f"Error: {e}", )
 
+
+# Here you are naming your node class
+class SimpleTextMixer:
+    """
+    A simple 5-input text concatenator for Ricky's Prompt Lab.
+    It filters out empty inputs so you don't get dangling commas.
+    """
+    def __init__(self):
+        pass
+    
+    @classmethod
+    def INPUT_TYPES(s):
+        return {
+            "required": {
+                "separator": ("STRING", {"default": ", ", "multiline": False}),
+            },
+            "optional": {
+                "text_1": ("STRING", {"multiline": True, "forceInput": True}),
+                "text_2": ("STRING", {"multiline": True, "forceInput": True}),
+                "text_3": ("STRING", {"multiline": True, "forceInput": True}),
+                "text_4": ("STRING", {"multiline": True, "forceInput": True}),
+                "text_5": ("STRING", {"multiline": True, "forceInput": True}),
+            },
+        }
+
+    RETURN_TYPES = ("STRING",)
+    RETURN_NAMES = ("mixed_text",)
+    FUNCTION = "mix_text"
+    CATEGORY = "Ricky Tools"
+
+    def mix_text(self, separator=", ", text_1="", text_2="", text_3="", text_4="", text_5=""):
+        # Collect all inputs into a list
+        inputs = [text_1, text_2, text_3, text_4, text_5]
+        
+        # Filter out empty strings or strings that are just whitespace
+        clean_inputs = [t for t in inputs if t and t.strip() != ""]
+        
+        # Join them with the separator
+        result = separator.join(clean_inputs)
+        
+        return (result,)
+
 # --- Node Registration ---
 NODE_CLASS_MAPPINGS = {
-    "LoadTextFile_Rathius": LoadTextFile_Rathius
+    "LoadTextFile_Rathius": LoadTextFile_Rathius,
+    "SimpleTextMixer": SimpleTextMixer
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "LoadTextFile_Rathius": "Load Text from File (Upload)"
+    "LoadTextFile_Rathius": "Load Text from File (Upload)",
+    "SimpleTextMixer": "Ricky's Prompt Mixer (5-Input)"
 }
